@@ -6,12 +6,23 @@ Required:
     - key_vault_key_id
 Optional:
     - identity_client_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     cognitive_account_id = string
     key_vault_key_id     = string
     identity_client_id   = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
